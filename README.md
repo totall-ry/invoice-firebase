@@ -4,11 +4,17 @@ Senior-friendly invoice management with real-time sync across devices.
 
 ## Features
 - 👥 Customer management with unique codes (001, 002...)
-- 📄 Invoice tracking (pending/partial/paid)
-- 💰 Payment recording with auto-status updates
-- 🏢 Partner companies with points tracking
+- 📄 Invoice tracking with **line items** (description, qty, unit price, auto-total)
+- 💰 Payment recording with auto-status updates (pending/partial/paid)
+- 🏢 Partner companies with **points tracking** per customer
 - 📊 Dashboard with totals (invoiced, paid, outstanding)
+- 🔍 **Real-time search/filter** on all tables
+- 🌙 **Dark/Light mode** with keyboard shortcut (Ctrl+Shift+D)
+- ⌨️ **Keyboard shortcuts** for navigation (1-5, N, I)
+- 🖨 **Print/Save PDF** invoices with professional layout
+- 👁 **Live invoice preview** before saving
 - 📥 CSV export (customers, invoices, payments)
+- 📦 Full JSON backup/restore
 - 🔐 Firebase Auth (email/password)
 - ☁️ Firestore real-time database
 - 🌐 Firebase Hosting (HTTPS, global CDN)
@@ -59,6 +65,20 @@ Your app will be live at: `https://YOUR_PROJECT_ID.web.app`
    - `FIREBASE_PROJECT_ID`: Your Firebase project ID
 3. Push to main → auto-deploys!
 
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+|----------|--------|
+| `1` | Dashboard |
+| `2` | Customers |
+| `3` | All Invoices |
+| `4` | Export |
+| `5` | Settings |
+| `N` | New Customer (on Customers view) |
+| `I` | New Invoice (on Invoices/Customers view) |
+| `Ctrl+Shift+D` | Toggle Dark Mode |
+| `Escape` | Close any modal |
+
 ## Data Structure (Firestore)
 
 ```
@@ -70,7 +90,7 @@ users/{uid}/
     - email: "billing@acme.com"
     - companies: [{name: "Partner Inc", points: 150}]
     - createdAt, updatedAt
-
+    
   invoices/{invoiceId}
     - customerId: "abc123"
     - invoiceNumber: "INV-001"
@@ -78,8 +98,9 @@ users/{uid}/
     - dueDate: "2024-02-15"
     - amount: 5000.00
     - notes: "Consulting services"
+    - items: [{description: "Consulting", quantity: 10, unitPrice: 500}]
     - createdAt, updatedAt
-
+    
   payments/{paymentId}
     - invoiceId: "inv123"
     - amount: 2000.00
@@ -88,7 +109,7 @@ users/{uid}/
     - reference: "TXN-456"
     - notes: ""
     - createdAt
-
+    
   settings/company
     - companyName, companyAddress, companyPhone, companyEmail
 ```
@@ -117,9 +138,14 @@ For 2-3 users with moderate usage: **$0/month**.
 
 ## Customization
 
-- All CSS is inlined in `index.html` - modify colors, fonts, sizes directly
+- All CSS uses CSS variables in `index.html` - modify colors, fonts, sizes in `:root` and `[data-theme="dark"]`
 - Add fields to forms in `index.html` and update `app.js` save functions
 - Firestore indexes in `firestore.indexes.json`
+
+## Libraries Used (CDN)
+
+- Firebase SDK 10.12.2 (compat)
+- jsPDF 2.5.1 + autoTable 3.8.1 (for PDF generation)
 
 ## Support
 
