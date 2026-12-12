@@ -1,0 +1,18 @@
+{
+  "name": "invoice-firebase",
+  "version": "1.0.0",
+  "description": "Invoice Tracker with Firebase - Senior Friendly",
+  "scripts": {
+    "serve": "firebase serve --only hosting",
+    "deploy": "firebase deploy",
+    "deploy:hosting": "firebase deploy --only hosting",
+    "deploy:rules": "firebase deploy --only firestore:rules",
+    "deploy:indexes": "firebase deploy --only firestore:indexes"
+  },
+  "devDependencies": {
+    "firebase-tools": "^13.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
